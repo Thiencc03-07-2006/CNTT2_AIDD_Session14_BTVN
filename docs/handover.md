@@ -25,7 +25,10 @@ Người bàn giao: Cao Chi Thien (tiếp quản cùng AI Agent)                
   4. `59aac16ac3c311f6a8180856918a221c82fcf458` — `fix(pricing): apply 10% discount from 5 kg inclusive (#7)` (Bug Fix commit: `server.js`, `package.json`, `test/order-pricing.test.js`)
   5. `35f2169fe474f5d8905ef850480e075ceb368e06` — `feat(orders): support express laundry service` (Change Request commit: `server.js`, `src/App.jsx`, `src/style.css`, `test/express-orders.test.js`)
   6. `7594abdf85d05b8990714dc1c1082d118564201f` — `fix(orders): harden schema validation and date consistency` (Review Resolution commit: `server.js`, `test/review-regressions.test.js`)
-- **Commit tài liệu bàn giao:** Tạo riêng ở cuối Phase 11 (xem `git log`).
+- **Các commit tài liệu, vệ sinh Git & đồng bộ bàn giao cuối:**
+  7. `05ab33b75d2d1bc8266aad2cb6bb4de72090f978` — `docs: complete legacy project handover and verification evidence`
+  8. `c553be8743db709b58c7f9942dbb120bd31a9571` — `chore(git): exclude local databases and sensitive artifacts`
+  9. Commit đồng bộ trạng thái bàn giao cuối (cập nhật xác nhận Human PASS Bug #7, Gate G10, `REQ-20` và chuẩn hóa đường dẫn `docs/evidence/`).
 
 ---
 
@@ -141,9 +144,9 @@ stateDiagram-v2
 
 | ID | Điều agent nói | Trạng thái Agent / Source | Tôi (người tiếp quản) kiểm bằng cách | Kết quả Human Verification |
 |---|---|---|---|---|
-| MV-01 | Ứng dụng chạy ở cổng `4310` (không phải `3000`) và hiển thị tiêu đề `Giặt Là Cô Ba` (`server.js#L9`, `src/App.jsx#L52`) | Agent & Browser PASS (`evidence/mv-01-app-overview.png`) | Mở `http://localhost:4310` và đối chiếu `server.js` | **Human PASS** (duyệt G1) |
-| MV-02 | DB mới khởi tạo có 4 phiếu mẫu, gồm `#4 Chị Hạnh` 5 kg Giặt sấy `100.000 đ` | Agent & Browser PASS (`evidence/mv-01-app-overview.png`) | Quan sát danh sách 4 phiếu trên màn hình | **Human PASS** (duyệt G1) |
-| MV-03 | Nhập 5 kg Giặt sấy trước khi sửa hiện tạm tính `90.000 đ` nhưng lưu thành `100.000 đ` | Agent Browser PASS (`evidence/bug-07-before-save.png`, `bug-07-after-save.png`) | Giao Browser Agent tái hiện ở Phase 3; thao tác trực tiếp bởi người học: **PENDING** | **Agent PASS / Human PENDING** |
+| MV-01 | Ứng dụng chạy ở cổng `4310` (không phải `3000`) và hiển thị tiêu đề `Giặt Là Cô Ba` (`server.js#L9`, `src/App.jsx#L52`) | Agent & Browser PASS (`docs/evidence/mv-01-app-overview.png`) | Mở `http://localhost:4310` và đối chiếu `server.js` | **Human PASS** (duyệt G1) |
+| MV-02 | DB mới khởi tạo có 4 phiếu mẫu, gồm `#4 Chị Hạnh` 5 kg Giặt sấy `100.000 đ` | Agent & Browser PASS (`docs/evidence/mv-01-app-overview.png`) | Quan sát danh sách 4 phiếu trên màn hình | **Human PASS** (duyệt G1) |
+| MV-03 | Nhập 5 kg Giặt sấy trước khi sửa hiện tạm tính `90.000 đ` nhưng lưu thành `100.000 đ` | Agent Browser PASS (`docs/evidence/bug-07-before-save.png`, `docs/evidence/bug-07-after-save.png`) | Browser Agent tái hiện ở Phase 3; người tiếp quản đã tự kiểm tra trực tiếp trên trình duyệt và xác nhận lúc `2026-12-31 09:28+07:00` | **Human PASS** (xác nhận `2026-12-31 09:28+07:00`) |
 | MV-04 | Vòng đời đi qua `received` → `washing` → `ready` → `delivered` (hoặc `cancelled`) | Automated tests & Browser cô lập PASS | Kiểm chứng qua API/UI test ở Phase 8 & 10 | **Agent PASS** |
 | MV-05 | Dữ liệu lưu trong `shop.db` (SQLite), không có `data.json` | Agent & Filesystem/SQLite read-only PASS | Kiểm tra trực tiếp tệp `shop.db` trong thư mục dự án | **Human PASS** (duyệt G1) |
 
@@ -162,13 +165,13 @@ Toàn bộ các điểm sai ở README gốc đã được đối chiếu ở Ph
 
 ## 7. Phiếu lỗi #7
 
-- **Cách tái hiện (Browser Agent trên `http://localhost:4310`):** Nhập phiếu thử `Test Bug 07`, `0900000007`, `Giặt sấy` (`wash_dry`), `5` kg. Trước lưu màn hình hiển thị `Tạm tính: 90.000 đ` (`evidence/bug-07-before-save.png`); bấm Lưu 1 lần tạo phiếu `#5` ghi `100.000 đ` (`evidence/bug-07-after-save.png`). *(Lưu ý: `Human Reproduction` trực tiếp từ người tiếp quản vẫn ở trạng thái `PENDING`.)*
+- **Cách tái hiện (Browser Agent trên `http://localhost:4310`):** Nhập phiếu thử `Test Bug 07`, `0900000007`, `Giặt sấy` (`wash_dry`), `5` kg. Trước lưu màn hình hiển thị `Tạm tính: 90.000 đ` (`docs/evidence/bug-07-before-save.png`); bấm Lưu 1 lần tạo phiếu `#5` ghi `100.000 đ` (`docs/evidence/bug-07-after-save.png`). *(Người tiếp quản đã trực tiếp kiểm tra lại trên trình duyệt và xác nhận **Human PASS** lúc `2026-12-31 09:28+07:00`.)*
 - **Nguyên nhân (đối chiếu kỹ thuật):** Trong hàm `calc(service, weight)` ở `server.js` (trước commit `59aac16`), điều kiện giảm giá bị viết là `if (weight > 5)` (thiếu dấu `=`), trong khi bảng giá quy định từ `5 kg` trở lên được giảm 10% và frontend `src/App.jsx` dùng `w >= 5`. Vì vậy mọi đơn đúng bằng `5 kg` không được giảm giá khi lưu ở backend.
 - **Đã sửa gì (`commit 59aac16`):** Sửa duy nhất điều kiện `weight > 5` thành `weight >= 5` trong `server.js`, bổ sung script `npm test` (`package.json`) và regression test `test/order-pricing.test.js`.
 - **Test đỏ trước, xanh sau:**
-  - **RED (`evidence/bug-07-red.txt`):** `npm test` → Exit code `1`, `5` tests: `2` PASS (`4.9 kg`, `5.1 kg`), `3` FAIL đúng tại mốc `5 kg` (`100000 !== 90000`, `75000 !== 67500`, `150000 !== 135000`).
-  - **GREEN (`evidence/bug-07-green.txt`):** `npm test` → Exit code `0`, `5/5` PASS.
-  - **Browser sau sửa (`evidence/bug-07-fixed-before-save.png`, `bug-07-fixed-after-save.png`):** Phiếu `#6 Test Bug 07 Fixed` hiển thị `Tạm tính: 90.000 đ` và lưu đúng `90.000 đ`.
+  - **RED (`docs/evidence/bug-07-red.txt`):** `npm test` → Exit code `1`, `5` tests: `2` PASS (`4.9 kg`, `5.1 kg`), `3` FAIL đúng tại mốc `5 kg` (`100000 !== 90000`, `75000 !== 67500`, `150000 !== 135000`).
+  - **GREEN (`docs/evidence/bug-07-green.txt`):** `npm test` → Exit code `0`, `5/5` PASS.
+  - **Browser sau sửa (`docs/evidence/bug-07-fixed-before-save.png`, `docs/evidence/bug-07-fixed-after-save.png`):** Phiếu `#6 Test Bug 07 Fixed` hiển thị `Tạm tính: 90.000 đ` và lưu đúng `90.000 đ`.
 - **Phiếu đã lưu sai trước đó:** Theo quyết định của người tiếp quản tại G0 follow-up: **không sửa giá phiếu `#4 Chị Hạnh` (`100.000 đ`), không tính lại giá phiếu cũ, giữ nguyên toàn bộ dữ liệu nghiệp vụ lịch sử.**
 
 ---
@@ -185,10 +188,10 @@ Toàn bộ các điểm sai ở README gốc đã được đối chiếu ở Ph
 - **Đã đổi gì (`commit 35f2169`):**
   - `server.js`: Bổ sung cột `express` cho fresh DB và migration idempotent trong transaction (`ALTER TABLE ...`) cho DB cũ; validation boolean `express`; `calc(service, weight, express)` nhân `1.3` sau giảm giá; `pickup_date` bằng ngày nhận cho phiếu gấp và `+2` ngày cho phiếu thường; `toJson` trả `express: Boolean(r.express)`.
   - `src/App.jsx` & `src/style.css`: Checkbox `Giặt gấp (+30%)` mặc định `false`, reset sau lưu, giữ nguyên khi lỗi, tính `preview` khớp backend, hiển thị badge đỏ `GẤP` (`.badge-express`) chỉ khi `o.express === true`.
-  - `test/express-orders.test.js`: 21 tests (RED `evidence/cr-red.txt`: `5` PASS / `21` FAIL → GREEN `evidence/cr-full-green.txt`: `26/26` PASS).
-- **Dữ liệu cũ, sao lưu và migration (`evidence/cr-backup-verification.txt`, `cr-main-migration-verification.txt`):**
+  - `test/express-orders.test.js`: 21 tests (RED `docs/evidence/cr-red.txt`: `5` PASS / `21` FAIL → GREEN `docs/evidence/cr-full-green.txt`: `26/26` PASS).
+- **Dữ liệu cũ, sao lưu và migration (`docs/evidence/cr-backup-verification.txt`, `docs/evidence/cr-main-migration-verification.txt`):**
   - Đã dừng server `:4310` và sao lưu `shop.db` ra ngoài repo trước khi chạy code mới: `../backups/shop.db.pre-cr.20261231-080957.bak` (`12.288` bytes, SHA-256 `D98A8D41B7D11F2DD8F539D0040EC279CC74CB779F6E3076FB1C25A94A7B2AD2`), thử restore trên bản sao tạm (`integrity_check = ok`).
-  - Thử migration & browser verification trên bản sao cô lập (`:4315`, `cr-migration-verification.txt`, `cr-*.png`), sau đó migration `shop.db` chính (`:4310`): lên `11` cột, giữ nguyên `6` bản ghi cũ (`express = 0`, `fp10_16 = 881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287`, `#4 = 100.000`, `#5 = 100.000`, `#6 = 90.000`), restart idempotent, `integrity_check = ok`.
+  - Thử migration & browser verification trên bản sao cô lập (`:4315`, `docs/evidence/cr-migration-verification.txt`, `docs/evidence/cr-*.png`), sau đó migration `shop.db` chính (`:4310`): lên `11` cột, giữ nguyên `6` bản ghi cũ (`express = 0`, `fp10_16 = 881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287`, `#4 = 100.000`, `#5 = 100.000`, `#6 = 90.000`), restart idempotent, `integrity_check = ok`.
 - **Cách quay lại bản trước:** Dừng server, bảo toàn `shop.db` và sidecar hiện tại để kiểm tra, đối chiếu bản backup ngoài repo (`shop.db.pre-cr.20261231-080957.bak` hoặc `shop.db.pre-review-restart.20261231-085014.bak`) trên bản sao thử nghiệm trước khi khôi phục có phê duyệt.
 
 ---
@@ -205,14 +208,14 @@ Toàn bộ các điểm sai ở README gốc đã được đối chiếu ở Ph
 | **REV-03** | `P3` (`TEST-QUALITY`) | **PARTIAL FIX / TECHNICAL DEBT** | Bổ sung 11 tests trong `test/review-regressions.test.js` (gồm huỷ phiếu gấp); automated frontend DOM test giữ nguyên là Technical Debt. |
 | **REV-04** | `INFO` (`LEGACY-EXISTING`) | **TECHNICAL DEBT** | Giữ nguyên hành vi legacy (`b.weight` boolean coercion, body size, double-submit) ngoài phạm vi. |
 | **REV-05** | `INFO` (`DOC-EVIDENCE`) | **FIX AT PHASE 11** | **Đã đóng** ở Phase 11 (`README.md`, sơ đồ & schema trong `docs/handover.md` đã đồng bộ). |
-| **REV-06** | `INFO` (`DOC-EVIDENCE`) | **PENDING HUMAN REPRODUCTION** | Giữ trung thực `Human Reproduction: PENDING`. |
+| **REV-06** | `INFO` (`DOC-EVIDENCE`) | **HUMAN VERIFIED PASS** | Người tiếp quản đã trực tiếp kiểm tra trên trình duyệt và xác nhận **PASS** lúc `2026-12-31 09:28+07:00`. |
 | **REV-07** | Follow-up Evidence | **EVIDENCE PROVENANCE** | Đã đối chiếu 2 artifact gốc từ Browser Agent `:4315` (`08:12:39`) và `:4310` (`08:21:23`): cùng React bundle/viewport/6 phiếu nên PNG trùng byte (`182.082` B, `C574926A...`). |
 | **REV-08** | Follow-up Log | **VERIFIED** | Lần chạy parity đầu ở Phase 9 thoát `1` do PowerShell stripping double quotes trong `-e`; chạy lại qua stdin exit `0`, `60.000` tổ hợp (`0.01..100.00 kg` bước `0.01`), `0` mismatches. |
 
-- **Kết quả kiểm tra sau Review Resolution (`evidence/review-green.txt`, `review-build.txt`, `final-runtime-verification.txt`):**
+- **Kết quả kiểm tra sau Review Resolution (`docs/evidence/review-green.txt`, `docs/evidence/review-build.txt`, `docs/evidence/final-runtime-verification.txt`):**
   - `npm test`: **`37/37` PASS** (`0` FAIL, `0` skipped).
   - `npm run build`: PASS.
-  - Main runtime restart (`:4310`, kèm pre-review-restart backup `shop.db.pre-review-restart.20261231-085014.bak`): Startup sạch, `GET` APIs & Browser smoke test (`final-main-orders.png`, `final-main-preview.png`) PASS, `shop.db` giữ `11` cột, `6` dòng, `fp10_16 = 881554a8...`, `fp11_16 = cfbecff7...`.
+  - Main runtime restart (`:4310`, kèm pre-review-restart backup `shop.db.pre-review-restart.20261231-085014.bak`): Startup sạch, `GET` APIs & Browser smoke test (`docs/evidence/final-main-orders.png`, `docs/evidence/final-main-preview.png`) PASS, `shop.db` giữ `11` cột, `6` dòng, `fp10_16 = 881554a8...`, `fp11_16 = cfbecff7...`.
 
 ---
 
@@ -228,5 +231,5 @@ Toàn bộ các điểm sai ở README gốc đã được đối chiếu ở Ph
 
 ### Giới hạn hiện hữu & Giới hạn kiểm chứng
 - Không có đăng nhập/phân quyền; không sửa/xóa được phiếu đã lưu; chưa có in phiếu.
-- **`Human Reproduction` trực tiếp Bug #7 (`MV-03`):** Vẫn ở trạng thái **PENDING** (người tiếp quản chưa trực tiếp thao tác tái hiện lỗi gốc trên trình duyệt).
+- **`Human Reproduction` trực tiếp Bug #7 (`MV-03`):** Đã được người tiếp quản tự kiểm tra trực tiếp trên trình duyệt và xác nhận **PASS** lúc `2026-12-31 09:28+07:00` (không còn tồn đọng kiểm chứng).
 - Parser `hasValidExpressCheck()` hỗ trợ các dạng DDL chuẩn (`IN (0,1)`, `IN (1,0)`, `express=0 or express=1`, `DEFAULT 0`/`(0)`) và có giới hạn đối với string literal chứa `--`/`/*` trong các DDL ngoài phạm vi hợp đồng `orders`.

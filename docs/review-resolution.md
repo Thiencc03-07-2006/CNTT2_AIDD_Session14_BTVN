@@ -2,7 +2,7 @@
 
 **Ngày thực hiện:** 2026-12-31  
 **Baseline commit:** `35f2169fe474f5d8905ef850480e075ceb368e06`  
-**Trạng thái:** Đã hoàn tất TDD **RED → GREEN → VERIFY → FOLLOW-UP REVIEW** cho các finding được duyệt; **đang chờ duyệt commit tại Gate G9**.
+**Trạng thái:** **Đã duyệt Gate G9 & hoàn tất toàn bộ** — đã commit review-fix `7594abd` (code/test), đồng bộ tài liệu/`README.md` tại `05ab33b`, và cập nhật trạng thái bàn giao cuối.
 
 ---
 
@@ -14,9 +14,9 @@
 | **REV-02** | **FIX** | Cập nhật `day(n, baseDate = new Date())` và dùng chung một `now` trong `POST /api/orders` + fake-clock tests (midnight, month, year, leap-year) | **Fixed & Verified** |
 | **REV-03** | **PARTIAL FIX / TECHNICAL DEBT** | Đã bổ sung regression tests cho schema không tương thích (`REV-01`), date rollover (`REV-02`), và cancellation phiếu gấp (`REV-03`). Automated frontend test tiếp tục là Technical Debt | **Backend Fixed / UI Technical Debt** |
 | **REV-04** | **TECHNICAL DEBT** | Giữ nguyên hành vi legacy (`b.weight` boolean coercion, body size, double-submit, validation edge cases ngoài phạm vi). Trì hoãn trong phạm vi bài tập (không phải chứng nhận production security) | **Technical Debt** |
-| **REV-05** | **FIX AT PHASE 11** | Không sửa toàn diện `README.md`, API docs hay Mermaid diagrams trong Phase 10 | **Pending Phase 11** |
-| **REV-06** | **PENDING HUMAN REPRODUCTION** | Giữ nguyên `Human Reproduction: PENDING` (không tự đóng PASS) | **Pending Human Verification** |
-| **REV-07** | **EVIDENCE PROVENANCE VERIFICATION** | Đã đối chiếu nguồn gốc `cr-legacy-orders.png` và `cr-main-migrated-orders.png` (chi tiết bên dưới) | **Verified (chờ tổng hợp Phase 11)** |
+| **REV-05** | **FIX AT PHASE 11** | Đã cập nhật đồng bộ `README.md`, API docs, schema & Mermaid diagrams trong `docs/handover.md` (`05ab33b`) | **Đã hoàn thành (`05ab33b`)** |
+| **REV-06** | **HUMAN VERIFIED PASS** | Người tiếp quản đã trực tiếp kiểm tra Bug #7 trên trình duyệt và xác nhận lúc `2026-12-31 09:28+07:00` | **Human Verified PASS (`2026-12-31 09:28+07:00`)** |
+| **REV-07** | **EVIDENCE PROVENANCE VERIFICATION** | Đã đối chiếu nguồn gốc `cr-legacy-orders.png` và `cr-main-migrated-orders.png` và tổng hợp tại `docs/evidence/README.md` (`05ab33b`) | **Đã hoàn thành (`05ab33b`)** |
 | **REV-08** | **VERIFICATION LOG FOLLOW-UP** | Đã đối chiếu `transcript.jsonl` về exit code 1 của lần chạy floating-point parity đầu tiên (chi tiết bên dưới) | **Verified** |
 
 ---
@@ -76,11 +76,11 @@
 
 ---
 
-## 5. Remaining Debt, Pending Work & Proposed Commit
+## 5. Remaining Debt, Completed Follow-up & Review-Fix Commit
 
 - **Remaining Technical Debt:** Automated frontend DOM testing (`REV-03` phần UI), legacy validation/body-size/double-submit (`REV-04`), trùng lặp `calc` (`D-03`), thiếu `Content-Type` ở `POST` frontend, chưa hiển thị `deliveredDate`, thiếu `id`/`name` input, thiếu `favicon.ico`.
-- **Pending Human Verification:** `Human Reproduction` trực tiếp Bug #7 (`REV-06`) vẫn là `PENDING`.
-- **Pending Phase 11 Work:** Cập nhật toàn diện `README.md`, đồng bộ API/Mermaid/status trong `docs/handover.md` (`REV-05`), tổng hợp `docs/delegation-log.md`.
-- **Proposed Review-Fix Commit (Gate G9 — chưa stage/commit):**
+- **Human Verification (`REV-06`):** Người tiếp quản đã tự kiểm tra trực tiếp Bug #7 trên trình duyệt và xác nhận **PASS** lúc `2026-12-31 09:28+07:00`.
+- **Phase 11 & Hygiene Status:** Đã hoàn thành cập nhật toàn diện `README.md`, `docs/handover.md`, `docs/delegation-log.md`, `docs/evidence/README.md`, `docs/submission-checklist.md` tại commit `05ab33b` (cùng `.gitignore` tại `c553be8` và đồng bộ trạng thái cuối tại commit đồng bộ trạng thái bàn giao cuối).
+- **Review-Fix Commit (Gate G9 CLOSED):**
+  - Commit: `7594abdf85d05b8990714dc1c1082d118564201f` (`fix(orders): harden schema validation and date consistency`)
   - Files: `server.js`, `test/review-regressions.test.js`
-  - Suggested message: `fix(orders): harden schema validation and date consistency`
