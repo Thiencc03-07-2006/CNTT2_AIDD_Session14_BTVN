@@ -16,6 +16,70 @@ db.exec(`CREATE TABLE IF NOT EXISTS orders (
   express INTEGER NOT NULL DEFAULT 0 CHECK (express IN (0, 1))
 )`);
 
+function hasValidExpressCheck(createTableSql) {
+  const cleaned = String(createTableSql || '')
+    .replace(/--[^\r\n]*/g, ' ')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ');
+  const openIdx = cleaned.indexOf('(');
+  const closeIdx = cleaned.lastIndexOf(')');
+  if (openIdx < 0 || closeIdx <= openIdx) return false;
+  const bodySql = cleaned.slice(openIdx + 1, closeIdx);
+
+  const clauses = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < bodySql.length; i++) {
+    const ch = bodySql[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') depth = Math.max(0, depth - 1);
+    else if (ch === ',' && depth === 0) {
+      clauses.push(bodySql.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  clauses.push(bodySql.slice(start).trim());
+
+  const normalizeExpr = (expr) =>
+    expr
+      .toLowerCase()
+      .replace(/["`[\]]/g, '')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*([(),=])\s*/g, '$1')
+      .trim();
+
+  for (const clause of clauses) {
+    const isExpressCol = /^["`[]?express["`\]]?(?:\s|$)/i.test(clause);
+    const isTableCheck = /^(?:constraint\s+\S+\s+)?check\s*\(/i.test(clause);
+    if (!isExpressCol && !isTableCheck) continue;
+
+    const checkRe = /\bcheck\s*\(/gi;
+    let m;
+    while ((m = checkRe.exec(clause)) !== null) {
+      let d = 1;
+      let pos = m.index + m[0].length;
+      while (pos < clause.length && d > 0) {
+        if (clause[pos] === '(') d++;
+        else if (clause[pos] === ')') d--;
+        pos++;
+      }
+      if (d !== 0) continue;
+      let inner = normalizeExpr(clause.slice(m.index + m[0].length, pos - 1));
+      while (inner.startsWith('(') && inner.endsWith(')')) {
+        inner = inner.slice(1, -1).trim();
+      }
+      if (
+        inner === 'express in(0,1)' ||
+        inner === 'express in(1,0)' ||
+        inner === 'express=0 or express=1' ||
+        inner === 'express=1 or express=0'
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 const orderCols = db.prepare('PRAGMA table_info(orders)').all();
 const expressCol = orderCols.find((c) => c.name === 'express');
 if (!expressCol) {
@@ -27,12 +91,22 @@ if (!expressCol) {
     db.exec('ROLLBACK');
     throw err;
   }
-} else if (String(expressCol.type).toUpperCase() !== 'INTEGER' || expressCol.notnull !== 1) {
-  throw new Error('Incompatible orders.express schema: ' + JSON.stringify(expressCol));
+} else {
+  const defaultVal =
+    expressCol.dflt_value === null ? '' : String(expressCol.dflt_value).trim().replace(/^\(\s*|\s*\)$/g, '');
+  const ordersRow = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'orders'").get();
+  if (
+    String(expressCol.type).toUpperCase() !== 'INTEGER' ||
+    expressCol.notnull !== 1 ||
+    defaultVal !== '0' ||
+    !hasValidExpressCheck(ordersRow?.sql)
+  ) {
+    throw new Error('Incompatible orders.express schema: ' + JSON.stringify(expressCol));
+  }
 }
 
-function day(n) {
-  var d = new Date();
+function day(n, baseDate = new Date()) {
+  var d = new Date(baseDate.getTime());
   d.setDate(d.getDate() + n);
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
@@ -106,8 +180,9 @@ const server = createServer(async (req, res) => {
       return send(res, 400, {error: 'Trường giặt gấp phải là true hoặc false'});
     }
     var isExpress = b.express === true;
-    var today = day(0);
-    var pickup = isExpress ? today : day(2);
+    var now = new Date();
+    var today = day(0, now);
+    var pickup = isExpress ? today : day(2, now);
     var info = db.prepare('INSERT INTO orders (customer,phone,service,weight,total,status,received_date,pickup_date,delivered_date,express) VALUES (?,?,?,?,?,?,?,?,?,?)')
       .run(String(b.customer).trim(), b.phone, b.service, w, calc(b.service, w, isExpress), 'received', today, pickup, null, isExpress ? 1 : 0);
     return send(res, 201, toJson(db.prepare('SELECT * FROM orders WHERE id = ?').get(info.lastInsertRowid)));
