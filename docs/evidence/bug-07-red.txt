@@ -1,0 +1,78 @@
+Command: npm test
+Exit code: 1
+
+
+> test
+> node --test
+
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (33.5877ms)
+  ✖ applies correct pricing for wash_dry at 5 kg (expected 90000) (19.2284ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (29.7328ms)
+  ✖ applies correct pricing for wash at 5 kg (expected 67500) (24.1912ms)
+  ✖ applies correct pricing for wash_iron at 5 kg (expected 135000) (14.8877ms)
+✖ Order pricing boundary regression (Bug Ticket #7) (433.104ms)
+ℹ tests 5
+ℹ suites 1
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3568.4353
+
+✖ failing tests:
+
+test at test\order-pricing.test.js:91:5
+✖ applies correct pricing for wash_dry at 5 kg (expected 90000) (19.2284ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  100000 !== 90000
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/order-pricing.test.js:111:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 100000,
+    expected: 90000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\order-pricing.test.js:91:5
+✖ applies correct pricing for wash at 5 kg (expected 67500) (24.1912ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  75000 !== 67500
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/order-pricing.test.js:111:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 75000,
+    expected: 67500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\order-pricing.test.js:91:5
+✖ applies correct pricing for wash_iron at 5 kg (expected 135000) (14.8877ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  150000 !== 135000
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/order-pricing.test.js:111:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 150000,
+    expected: 135000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

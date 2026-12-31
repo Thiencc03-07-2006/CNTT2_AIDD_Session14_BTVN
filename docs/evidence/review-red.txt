@@ -1,0 +1,145 @@
+Command: npm test
+Exit code: 1
+
+
+> test
+> node --test
+
+▶ Express orders & API contract (Change Request)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (47.363ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (35.6621ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (32.2922ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (32.2633ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (14.7512ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (14.4011ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (44.5418ms)
+  ✔ calculates price, express flag, and pickupDate for wash 5kg express=true (19.29ms)
+  ✔ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (11.4436ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (24.4359ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (12.1547ms)
+  ✔ rejects invalid express value (null) with HTTP 400 and does not persist (5.0956ms)
+  ✔ rejects invalid express value (number 0) with HTTP 400 and does not persist (3.1125ms)
+  ✔ rejects invalid express value (number 1) with HTTP 400 and does not persist (3.504ms)
+  ✔ rejects invalid express value (string "false") with HTTP 400 and does not persist (6.9989ms)
+  ✔ rejects invalid express value (string "true") with HTTP 400 and does not persist (4.2207ms)
+  ✔ rejects invalid express value (array []) with HTTP 400 and does not persist (2.5511ms)
+  ✔ rejects invalid express value (object {}) with HTTP 400 and does not persist (4.0488ms)
+  ✔ preserves existing field validations and existing workflows (search, filter, transitions, report) (82.3524ms)
+  ✔ enforces CHECK (express IN (0, 1)) on fresh database (7.7669ms)
+✔ Express orders & API contract (Change Request) (659.0191ms)
+▶ Legacy SQLite database migration (Change Request)
+  ✔ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (340.5207ms)
+✔ Legacy SQLite database migration (Change Request) (368.7337ms)
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (36.4051ms)
+  ✔ applies correct pricing for wash_dry at 5 kg (expected 90000) (33.2417ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (31.4219ms)
+  ✔ applies correct pricing for wash at 5 kg (expected 67500) (32.3906ms)
+  ✔ applies correct pricing for wash_iron at 5 kg (expected 135000) (14.0419ms)
+✔ Order pricing boundary regression (Bug Ticket #7) (390.3663ms)
+▶ REV-01 — Existing express column schema compatibility validation
+  ✔ SCHEMA-01: accepts valid existing schema and preserves data without re-migrating (300.966ms)
+  ✖ SCHEMA-02: rejects existing express column missing DEFAULT 0 even when table already has rows (219.4089ms)
+  ✖ SCHEMA-03: rejects existing express column with DEFAULT 1 instead of DEFAULT 0 (219.165ms)
+  ✖ SCHEMA-04: rejects existing express column missing CHECK (express IN (0, 1)) (226.4452ms)
+  ✔ SCHEMA-05: rejects existing express column with non-INTEGER type (TEXT) (163.5671ms)
+  ✔ SCHEMA-06: rejects nullable existing express column (217.5734ms)
+  ✔ SCHEMA-07: accepts equivalent supported SQL formatting (case, whitespace, CHECK spacing) (217.6009ms)
+✖ REV-01 — Existing express column schema compatibility validation (1579.7093ms)
+▶ REV-02 — Deterministic clock & calendar boundary tests
+  ✖ uses a single timestamp per POST /api/orders request across midnight rollover (23:59:59.999 -> +2ms) (282.0015ms)
+  ✔ handles month boundary (Jan 30 / Jan 31) for normal and express orders (515.1013ms)
+  ✔ handles year boundary (Dec 30 -> Jan 1) and leap-year boundary (2024-02-28 vs 2025-02-28) (751.5687ms)
+✖ REV-02 — Deterministic clock & calendar boundary tests (1554.5874ms)
+▶ REV-03 — Express order cancellation coverage
+  ✔ cancels an express order without changing total/pickupDate, excludes it from revenue, and rejects post-cancel transitions (71.3875ms)
+✔ REV-03 — Express order cancellation coverage (305.4188ms)
+ℹ tests 37
+ℹ suites 6
+ℹ pass 33
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6613.1386
+
+✖ failing tests:
+
+test at test\review-regressions.test.js:122:3
+✖ SCHEMA-02: rejects existing express column missing DEFAULT 0 even when table already has rows (219.4089ms)
+  AssertionError [ERR_ASSERTION]: Expected startup to reject express column missing DEFAULT 0
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:135:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\review-regressions.test.js:147:3
+✖ SCHEMA-03: rejects existing express column with DEFAULT 1 instead of DEFAULT 0 (219.165ms)
+  AssertionError [ERR_ASSERTION]: Expected startup to reject express column with DEFAULT 1
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:160:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\review-regressions.test.js:172:3
+✖ SCHEMA-04: rejects existing express column missing CHECK (express IN (0, 1)) (226.4452ms)
+  AssertionError [ERR_ASSERTION]: Expected startup to reject express column missing CHECK constraint
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:185:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\review-regressions.test.js:321:3
+✖ uses a single timestamp per POST /api/orders request across midnight rollover (23:59:59.999 -> +2ms) (282.0015ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '2027-01-03'
+  - '2027-01-02'
+              ^
+  
+      at file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:331:14
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async runWithFakeClock (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:315:7)
+      at async TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/review-regressions.test.js:322:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2027-01-03',
+    expected: '2027-01-02',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

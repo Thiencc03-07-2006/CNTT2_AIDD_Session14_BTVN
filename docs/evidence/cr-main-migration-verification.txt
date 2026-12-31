@@ -1,0 +1,36 @@
+Main Database Migration & Verification Report
+Timestamp: 2026-12-31T08:23:16+07:00
+Main DB Path: D:\Doanh nghiep\AI_Driven_Software_Development\S14\homework-session-14\laundry-shop\shop.db
+Verified Backup Path: D:\Doanh nghiep\AI_Driven_Software_Development\S14\homework-session-14\backups\shop.db.pre-cr.20261231-080957.bak
+Verified Backup SHA-256: D98A8D41B7D11F2DD8F539D0040EC279CC74CB779F6E3076FB1C25A94A7B2AD2
+Server URL: http://localhost:4310
+
+Pre-migration Gate:
+- Legacy schema: 10 columns, no express column, 6 rows
+- Legacy fp10_16: 881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287
+- Pre-migration tests: 26/26 PASS, build PASS, git diff --check PASS
+
+Migration Run 1 (npm start on port 4310):
+- Schema after migration: 11 columns (added express INTEGER NOT NULL DEFAULT 0 CHECK (express IN (0, 1)))
+- Row count: 6, all 6 orders express = 0
+- Legacy fp10_14: 6eef340bc878144038492e1b04028a5a82124d758d97f9c821587e12e02a36e9
+- Legacy fp10_15: 790b76f6c124513a19348013be0879223d5fc14028621d17c2bf1f103788628b
+- Legacy fp10_16: 881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287
+- Migrated fp11_16: cfbecff7f402ab7bbdbec2b0232ed61e2d59eccd623089ab03191f01c236841b
+- PRAGMA integrity_check: ok
+- DB size after Run 1 shutdown: 12288 bytes, SHA-256: 5C1CFCA29A2F56684B93ED35B0B649097B4BC506E7FF2892927D07ADF03E319E
+
+Restart Idempotency (Run 2 npm start on port 4310):
+- Schema: 11 columns, no duplicate migration error
+- Row count: 6, fp10_16 and fp11_16 unchanged
+- PRAGMA integrity_check: ok
+
+API Smoke Test (Read-only GET):
+- GET /api/orders -> HTTP 200, 6 orders, all express=false, legacy fields/totals/pickupDate preserved, ORDER BY id DESC
+- GET /api/report -> HTTP 200, {"date":"2026-12-31","count":1,"revenue":45000}
+
+Browser Smoke Test (Read-only on http://localhost:4310, zero POST requests):
+- 6 legacy orders displayed (#4=100000, #5=100000, #6=90000), zero GAP badges
+- Express checkbox unchecked by default; live previews: 3kg normal=60000, 3kg express=78000, 5kg normal=90000, 5kg express=117000
+- Search & status filter verified; page reloaded without saving
+- Screenshots: cr-main-migrated-orders.png, cr-main-express-preview.png

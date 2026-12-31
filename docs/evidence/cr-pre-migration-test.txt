@@ -1,0 +1,62 @@
+npm test (exit 0):
+
+> test
+> node --test
+
+▶ Express orders & API contract (Change Request)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (27.0141ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (11.7062ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (11.5406ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (13.0695ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (9.634ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (11.1757ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (6.8138ms)
+  ✔ calculates price, express flag, and pickupDate for wash 5kg express=true (6.3685ms)
+  ✔ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (7.0263ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (7.1057ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (6.9699ms)
+  ✔ rejects invalid express value (null) with HTTP 400 and does not persist (1.9612ms)
+  ✔ rejects invalid express value (number 0) with HTTP 400 and does not persist (1.491ms)
+  ✔ rejects invalid express value (number 1) with HTTP 400 and does not persist (1.3236ms)
+  ✔ rejects invalid express value (string "false") with HTTP 400 and does not persist (1.3424ms)
+  ✔ rejects invalid express value (string "true") with HTTP 400 and does not persist (1.542ms)
+  ✔ rejects invalid express value (array []) with HTTP 400 and does not persist (1.3899ms)
+  ✔ rejects invalid express value (object {}) with HTTP 400 and does not persist (1.3167ms)
+  ✔ preserves existing field validations and existing workflows (search, filter, transitions, report) (37.6589ms)
+  ✔ enforces CHECK (express IN (0, 1)) on fresh database (2.0538ms)
+✔ Express orders & API contract (Change Request) (372.4634ms)
+▶ Legacy SQLite database migration (Change Request)
+  ✔ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (211.8279ms)
+✔ Legacy SQLite database migration (Change Request) (243.5804ms)
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (20.257ms)
+  ✔ applies correct pricing for wash_dry at 5 kg (expected 90000) (11.5413ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (12.2315ms)
+  ✔ applies correct pricing for wash at 5 kg (expected 67500) (10.5239ms)
+  ✔ applies correct pricing for wash_iron at 5 kg (expected 135000) (9.9401ms)
+✔ Order pricing boundary regression (Bug Ticket #7) (266.5008ms)
+ℹ tests 26
+ℹ suites 3
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3711.524
+
+npm run build (exit 0):
+
+> build
+> vite build
+
+[36mvite v7.1.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 29 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+[2mdist/[22m[35massets/index-DotQXO_e.css  [39m[1m[2m  0.66 kB[22m[1m[22m[2m │ gzip:  0.38 kB[22m
+[2mdist/[22m[36massets/index-BYwW-GFL.js   [39m[1m[2m190.72 kB[22m[1m[22m[2m │ gzip: 60.33 kB[22m
+[32m✓ built in 428ms[39m
+
+git diff --check (exit 0):

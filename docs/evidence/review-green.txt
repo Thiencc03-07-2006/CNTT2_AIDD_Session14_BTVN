@@ -1,0 +1,64 @@
+Command: npm test
+Exit code: 0
+
+
+> test
+> node --test
+
+▶ Express orders & API contract (Change Request)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (26.1596ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (22.0319ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (31.97ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (29.9931ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (30.7819ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (19.5042ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (18.6465ms)
+  ✔ calculates price, express flag, and pickupDate for wash 5kg express=true (27.0173ms)
+  ✔ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (11.9155ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (7.8797ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (14.1355ms)
+  ✔ rejects invalid express value (null) with HTTP 400 and does not persist (4.6426ms)
+  ✔ rejects invalid express value (number 0) with HTTP 400 and does not persist (6.5882ms)
+  ✔ rejects invalid express value (number 1) with HTTP 400 and does not persist (2.8501ms)
+  ✔ rejects invalid express value (string "false") with HTTP 400 and does not persist (2.8585ms)
+  ✔ rejects invalid express value (string "true") with HTTP 400 and does not persist (6.7285ms)
+  ✔ rejects invalid express value (array []) with HTTP 400 and does not persist (4.0903ms)
+  ✔ rejects invalid express value (object {}) with HTTP 400 and does not persist (3.6917ms)
+  ✔ preserves existing field validations and existing workflows (search, filter, transitions, report) (36.214ms)
+  ✔ enforces CHECK (express IN (0, 1)) on fresh database (6.1186ms)
+✔ Express orders & API contract (Change Request) (554.1845ms)
+▶ Legacy SQLite database migration (Change Request)
+  ✔ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (319.3702ms)
+✔ Legacy SQLite database migration (Change Request) (350.134ms)
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (29.8716ms)
+  ✔ applies correct pricing for wash_dry at 5 kg (expected 90000) (35.8878ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (31.0572ms)
+  ✔ applies correct pricing for wash at 5 kg (expected 67500) (21.586ms)
+  ✔ applies correct pricing for wash_iron at 5 kg (expected 135000) (24.8164ms)
+✔ Order pricing boundary regression (Bug Ticket #7) (399.2987ms)
+▶ REV-01 — Existing express column schema compatibility validation
+  ✔ SCHEMA-01: accepts valid existing schema and preserves data without re-migrating (264.0254ms)
+  ✔ SCHEMA-02: rejects existing express column missing DEFAULT 0 even when table already has rows (207.4752ms)
+  ✔ SCHEMA-03: rejects existing express column with DEFAULT 1 instead of DEFAULT 0 (170.997ms)
+  ✔ SCHEMA-04: rejects existing express column missing CHECK (express IN (0, 1)) (170.6877ms)
+  ✔ SCHEMA-05: rejects existing express column with non-INTEGER type (TEXT) (169.611ms)
+  ✔ SCHEMA-06: rejects nullable existing express column (172.0967ms)
+  ✔ SCHEMA-07: accepts equivalent supported SQL formatting (case, whitespace, CHECK spacing) (157.9965ms)
+✔ REV-01 — Existing express column schema compatibility validation (1320.7868ms)
+▶ REV-02 — Deterministic clock & calendar boundary tests
+  ✔ uses a single timestamp per POST /api/orders request across midnight rollover (23:59:59.999 -> +2ms) (417.1485ms)
+  ✔ handles month boundary (Jan 30 / Jan 31) for normal and express orders (382.3349ms)
+  ✔ handles year boundary (Dec 30 -> Jan 1) and leap-year boundary (2024-02-28 vs 2025-02-28) (536.4449ms)
+✔ REV-02 — Deterministic clock & calendar boundary tests (1338.4752ms)
+▶ REV-03 — Express order cancellation coverage
+  ✔ cancels an express order without changing total/pickupDate, excludes it from revenue, and rejects post-cancel transitions (60.9865ms)
+✔ REV-03 — Express order cancellation coverage (321.3943ms)
+ℹ tests 37
+ℹ suites 6
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6166.714

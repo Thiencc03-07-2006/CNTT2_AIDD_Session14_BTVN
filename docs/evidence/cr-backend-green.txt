@@ -1,0 +1,47 @@
+Command: npm test
+Exit code: 0
+
+
+> test
+> node --test
+
+▶ Express orders & API contract (Change Request)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (41.6102ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (28.8787ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (42.1738ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (32.5697ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (31.4119ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (20.3768ms)
+  ✔ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (19.3406ms)
+  ✔ calculates price, express flag, and pickupDate for wash 5kg express=true (11.1362ms)
+  ✔ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (13.0395ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (11.9392ms)
+  ✔ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (11.9549ms)
+  ✔ rejects invalid express value (null) with HTTP 400 and does not persist (4.9674ms)
+  ✔ rejects invalid express value (number 0) with HTTP 400 and does not persist (5.4083ms)
+  ✔ rejects invalid express value (number 1) with HTTP 400 and does not persist (4.9799ms)
+  ✔ rejects invalid express value (string "false") with HTTP 400 and does not persist (4.7262ms)
+  ✔ rejects invalid express value (string "true") with HTTP 400 and does not persist (6.0478ms)
+  ✔ rejects invalid express value (array []) with HTTP 400 and does not persist (3.856ms)
+  ✔ rejects invalid express value (object {}) with HTTP 400 and does not persist (4.5141ms)
+  ✔ preserves existing field validations and existing workflows (search, filter, transitions, report) (52.6045ms)
+  ✔ enforces CHECK (express IN (0, 1)) on fresh database (5.8678ms)
+✔ Express orders & API contract (Change Request) (659.1462ms)
+▶ Legacy SQLite database migration (Change Request)
+  ✔ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (444.9454ms)
+✔ Legacy SQLite database migration (Change Request) (477.8997ms)
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (30.417ms)
+  ✔ applies correct pricing for wash_dry at 5 kg (expected 90000) (26.8818ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (36.4483ms)
+  ✔ applies correct pricing for wash at 5 kg (expected 67500) (36.449ms)
+  ✔ applies correct pricing for wash_iron at 5 kg (expected 135000) (25.4477ms)
+✔ Order pricing boundary regression (Bug Ticket #7) (467.4961ms)
+ℹ tests 26
+ℹ suites 3
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4296.9606

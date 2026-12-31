@@ -1,0 +1,21 @@
+Isolated Legacy Migration Verification Report
+Test Server URL: http://127.0.0.1:4315
+Isolated Test DB (writable copy from verified backup): D:\Doanh nghiep\AI_Driven_Software_Development\S14\homework-session-14\backups\isolated-test\shop-test.db
+Port 4310 Main Server Running: False (main shop.db untouched)
+
+=== RUN 1 + RUN 2 (AFTER RESTART) IDEMPOTENCY CHECK ===
+{
+  "colCount": 11,
+  "ic": "ok",
+  "rowCount": 6,
+  "allExpressZero": true,
+  "fp16": "881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287"
+}
+
+=== API GET /api/orders SUMMARY (AFTER RESTART) ===
+6:total=90000:express=False:pickup=2027-01-02:status=received
+5:total=100000:express=False:pickup=2027-01-02:status=received
+4:total=100000:express=False:pickup=2027-01-02:status=received
+3:total=126000:express=False:pickup=2027-01-01:status=washing
+2:total=60000:express=False:pickup=2026-12-31:status=ready
+1:total=45000:express=False:pickup=2026-12-31:status=delivered

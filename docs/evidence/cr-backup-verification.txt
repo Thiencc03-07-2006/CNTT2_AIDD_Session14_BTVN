@@ -1,0 +1,175 @@
+Phase 7 — Verified Database Backup Report
+Timestamp: 20261231-080957
+Backup Method: Clean offline file copy after server shutdown (no active writers, no WAL/SHM/journal sidecars)
+Source Path: D:\Doanh nghiep\AI_Driven_Software_Development\S14\homework-session-14\laundry-shop\shop.db
+Backup Path: D:\Doanh nghiep\AI_Driven_Software_Development\S14\homework-session-14\backups\shop.db.pre-cr.20261231-080957.bak
+Journal / Sidecar State: No -wal, -shm, or -journal sidecar files present
+Source Size: 12288 bytes
+Backup Size: 12288 bytes
+Source SHA-256: D98A8D41B7D11F2DD8F539D0040EC279CC74CB779F6E3076FB1C25A94A7B2AD2
+Backup SHA-256: D98A8D41B7D11F2DD8F539D0040EC279CC74CB779F6E3076FB1C25A94A7B2AD2
+Hash Match: True
+
+=== SOURCE DATABASE READ-ONLY INSPECTION ===
+{
+  "ver": "3.54.1",
+  "jm": "delete",
+  "ic": "ok",
+  "colCount": 10,
+  "cols": [
+    "id:INTEGER",
+    "customer:TEXT",
+    "phone:TEXT",
+    "service:TEXT",
+    "weight:REAL",
+    "total:INTEGER",
+    "status:TEXT",
+    "received_date:TEXT",
+    "pickup_date:TEXT",
+    "delivered_date:TEXT"
+  ],
+  "hasExpress": false,
+  "idx": [],
+  "rowCount": 6,
+  "fp14": "6eef340bc878144038492e1b04028a5a82124d758d97f9c821587e12e02a36e9",
+  "fp15": "790b76f6c124513a19348013be0879223d5fc14028621d17c2bf1f103788628b",
+  "fp16": "881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287",
+  "summary": [
+    {
+      "id": 1,
+      "service": "wash",
+      "weight": 3,
+      "total": 45000,
+      "status": "delivered",
+      "received_date": "2026-12-29",
+      "pickup_date": "2026-12-31"
+    },
+    {
+      "id": 2,
+      "service": "wash_iron",
+      "weight": 2,
+      "total": 60000,
+      "status": "ready",
+      "received_date": "2026-12-29",
+      "pickup_date": "2026-12-31"
+    },
+    {
+      "id": 3,
+      "service": "wash_dry",
+      "weight": 7,
+      "total": 126000,
+      "status": "washing",
+      "received_date": "2026-12-30",
+      "pickup_date": "2027-01-01"
+    },
+    {
+      "id": 4,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 100000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    },
+    {
+      "id": 5,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 100000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    },
+    {
+      "id": 6,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 90000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    }
+  ]
+}
+
+=== RESTORE VERIFICATION (SEPARATE TEMP COPY, READ-ONLY) ===
+{
+  "ver": "3.54.1",
+  "jm": "delete",
+  "ic": "ok",
+  "colCount": 10,
+  "cols": [
+    "id:INTEGER",
+    "customer:TEXT",
+    "phone:TEXT",
+    "service:TEXT",
+    "weight:REAL",
+    "total:INTEGER",
+    "status:TEXT",
+    "received_date:TEXT",
+    "pickup_date:TEXT",
+    "delivered_date:TEXT"
+  ],
+  "hasExpress": false,
+  "idx": [],
+  "rowCount": 6,
+  "fp14": "6eef340bc878144038492e1b04028a5a82124d758d97f9c821587e12e02a36e9",
+  "fp15": "790b76f6c124513a19348013be0879223d5fc14028621d17c2bf1f103788628b",
+  "fp16": "881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287",
+  "summary": [
+    {
+      "id": 1,
+      "service": "wash",
+      "weight": 3,
+      "total": 45000,
+      "status": "delivered",
+      "received_date": "2026-12-29",
+      "pickup_date": "2026-12-31"
+    },
+    {
+      "id": 2,
+      "service": "wash_iron",
+      "weight": 2,
+      "total": 60000,
+      "status": "ready",
+      "received_date": "2026-12-29",
+      "pickup_date": "2026-12-31"
+    },
+    {
+      "id": 3,
+      "service": "wash_dry",
+      "weight": 7,
+      "total": 126000,
+      "status": "washing",
+      "received_date": "2026-12-30",
+      "pickup_date": "2027-01-01"
+    },
+    {
+      "id": 4,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 100000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    },
+    {
+      "id": 5,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 100000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    },
+    {
+      "id": 6,
+      "service": "wash_dry",
+      "weight": 5,
+      "total": 90000,
+      "status": "received",
+      "received_date": "2026-12-31",
+      "pickup_date": "2027-01-02"
+    }
+  ]
+}

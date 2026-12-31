@@ -1,0 +1,19 @@
+Phase 10H — Isolated Runtime Verification Report
+Test Server URL: http://127.0.0.1:4316 (isolated temp DB in %TEMP%\laundry-p10-iso\iso.db, port 4310 untouched)
+
+1. Fresh DB Startup & Seed:
+   - Seeded 4 orders, express = false on all 4 records.
+2. API Functional & Contract Checks on http://127.0.0.1:4316:
+   - Normal 5kg (wash_dry, express=false): HTTP 201, id=5, total=90000, express=false, received=2026-12-31, pickup=2027-01-02
+   - Express 3kg (wash_dry, express=true): HTTP 201, id=6, total=78000, express=true, received=2026-12-31, pickup=2026-12-31
+   - Express 5kg (wash_dry, express=true): HTTP 201, id=7, total=117000, express=true, received=2026-12-31, pickup=2026-12-31
+   - Cancel Express (id=6, received -> cancelled): HTTP 200, status=cancelled, total=78000, express=true, pickup=2026-12-31
+   - Search ('Iso'): count=3; Filter ('cancelled'): count=1; Daily Report: {"date":"2026-12-31","count":1,"revenue":45000} (cancelled order excluded)
+3. Legacy Migration, Compatible Restart & Incompatible Schema Rejection:
+   - Covered in isolated child-process tests (npm test 37/37 PASS): legacy 10-column migration, compatible restart (SCHEMA-01, SCHEMA-07), incompatible schema rejection (SCHEMA-02..SCHEMA-06).
+4. Browser Smoke Test on http://localhost:4316 (Browser Agent):
+   - Default checkbox unchecked, preview 3kg express = 78.000 d
+   - Submit UI Smoke P10 (0949000099, wash_dry, 3kg, express=true) -> POST HTTP 201, id=8, total=78000, badge GAP shown, pickupDate=receivedDate=2026-12-31, checkbox reset
+   - Search filtering verified, zero JS runtime errors
+5. Cleanup:
+   - Isolated server task-355 stopped; port 4316 free: True; temp dir removed: True

@@ -1,0 +1,437 @@
+Command: npm test
+Exit code: 1
+
+
+> test
+> node --test
+
+▶ Express orders & API contract (Change Request)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (13.2443ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (9.2055ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (8.3942ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (7.8477ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (9.5219ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (8.5833ms)
+  ✖ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (7.2791ms)
+  ✖ calculates price, express flag, and pickupDate for wash 5kg express=true (9.5152ms)
+  ✖ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (6.5373ms)
+  ✖ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (6.6888ms)
+  ✖ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (4.9491ms)
+  ✖ rejects invalid express value (null) with HTTP 400 and does not persist (5.7649ms)
+  ✖ rejects invalid express value (number 0) with HTTP 400 and does not persist (5.0803ms)
+  ✖ rejects invalid express value (number 1) with HTTP 400 and does not persist (5.1688ms)
+  ✖ rejects invalid express value (string "false") with HTTP 400 and does not persist (5.2827ms)
+  ✖ rejects invalid express value (string "true") with HTTP 400 and does not persist (5.6423ms)
+  ✖ rejects invalid express value (array []) with HTTP 400 and does not persist (5.8622ms)
+  ✖ rejects invalid express value (object {}) with HTTP 400 and does not persist (5.4414ms)
+  ✖ preserves existing field validations and existing workflows (search, filter, transitions, report) (6.254ms)
+  ✖ enforces CHECK (express IN (0, 1)) on fresh database (1.7376ms)
+✖ Express orders & API contract (Change Request) (332.1023ms)
+▶ Legacy SQLite database migration (Change Request)
+  ✖ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (79.5486ms)
+✖ Legacy SQLite database migration (Change Request) (105.1789ms)
+▶ Order pricing boundary regression (Bug Ticket #7)
+  ✔ applies correct pricing for wash_dry at 4.9 kg (expected 98000) (13.7592ms)
+  ✔ applies correct pricing for wash_dry at 5 kg (expected 90000) (10.5261ms)
+  ✔ applies correct pricing for wash_dry at 5.1 kg (expected 91800) (11.8537ms)
+  ✔ applies correct pricing for wash at 5 kg (expected 67500) (9.2837ms)
+  ✔ applies correct pricing for wash_iron at 5 kg (expected 135000) (8.4491ms)
+✔ Order pricing boundary regression (Bug Ticket #7) (247.1845ms)
+ℹ tests 26
+ℹ suites 3
+ℹ pass 5
+ℹ fail 21
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3536.1994
+
+✖ failing tests:
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 3kg omitted express (13.2443ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:130:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 3kg express=false (9.2055ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:130:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 3kg express=true (8.3942ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  60000 !== 78000
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 60000,
+    expected: 78000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 4.9kg express=true (7.8477ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  98000 !== 127400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 98000,
+    expected: 127400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 5kg express=false (9.5219ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:130:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 5kg express=true (8.5833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  90000 !== 117000
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 90000,
+    expected: 117000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_dry 5.1kg express=true (7.2791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  91800 !== 119340
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 91800,
+    expected: 119340,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash 5kg express=true (9.5152ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  67500 !== 87750
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 67500,
+    expected: 87750,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for wash_iron 5kg express=true (6.5373ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  135000 !== 175500
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 135000,
+    expected: 175500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for rounding wash 5.55kg express=true (6.6888ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  74925 !== 97403
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 74925,
+    expected: 97403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:113:5
+✖ calculates price, express flag, and pickupDate for rounding wash 0.333kg express=true (4.9491ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4995 !== 6494
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:129:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4995,
+    expected: 6494,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (null) with HTTP 400 and does not persist (5.7649ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (number 0) with HTTP 400 and does not persist (5.0803ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (number 1) with HTTP 400 and does not persist (5.1688ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (string "false") with HTTP 400 and does not persist (5.2827ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (string "true") with HTTP 400 and does not persist (5.6423ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (array []) with HTTP 400 and does not persist (5.8622ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:160:5
+✖ rejects invalid express value (object {}) with HTTP 400 and does not persist (5.4414ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:172:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:183:3
+✖ preserves existing field validations and existing workflows (search, filter, transitions, report) (6.254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  60000 !== 78000
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:198:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 60000,
+    expected: 78000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:233:3
+✖ enforces CHECK (express IN (0, 1)) on fresh database (1.7376ms)
+  AssertionError [ERR_ASSERTION]: express column must exist
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:238:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:897:14)
+      at Test.run (node:internal/test_runner/test:1447:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test\express-orders.test.js:279:3
+✖ migrates legacy 10-column DB idempotently without changing historical prices, dates, or row count (79.5486ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - false
+  
+      at TestContext.<anonymous> (file:///D:/Doanh%20nghiep/AI_Driven_Software_Development/S14/homework-session-14/laundry-shop/test/express-orders.test.js:290:14)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1950:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

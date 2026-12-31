@@ -1,0 +1,30 @@
+Phase 10 Closure — Final Runtime Restart & Read-Only Verification Report
+Timestamp: 2026-12-31T08:52:34+07:00
+Commit under test: 7594abdf85d05b8990714dc1c1082d118564201f (fix(orders): harden schema validation and date consistency)
+Server URL: http://localhost:4310 (npm start, PORT=4310, DB_PATH=default shop.db)
+
+1. Pre-restart & Pre-review-restart Backup:
+   - Stopped PID 3044 cleanly; PORT 4310 free; no sidecar files.
+   - Pre-review-restart backup: shop.db.pre-review-restart.20261231-085014.bak (12288 bytes)
+   - Pre-review-restart backup SHA-256: 5C1CFCA29A2F56684B93ED35B0B649097B4BC506E7FF2892927D07ADF03E319E (matched source)
+   - Pre-CR backup SHA-256: D98A8D41B7D11F2DD8F539D0040EC279CC74CB779F6E3076FB1C25A94A7B2AD2 (unchanged)
+
+2. Startup & Read-Only API Verification (http://localhost:4310):
+   - Startup succeeded with zero schema rejection, zero duplicate-column error, zero reseed.
+   - GET /api/orders -> HTTP 200, 6 records, all express=false (boolean), #4=100000, #5=100000, #6=90000
+   - GET /api/orders?q=Test -> HTTP 200, 2 records
+   - GET /api/orders?status=delivered -> HTTP 200, 1 record
+   - GET /api/report -> HTTP 200, {"date":"2026-12-31","count":1,"revenue":45000}
+
+3. Browser Verification (Browser Agent, Read-Only, ZERO POST requests):
+   - Initial load: 6 orders (#6..#1), zero GAP badges, express checkbox unchecked.
+   - Live preview without saving: 3kg normal=60000, 3kg express=78000, 5kg normal=90000, 5kg express=117000.
+   - Search & status filter verified; page reloaded to discard unsaved form data; zero JS runtime errors.
+   - Screenshot 1: final-main-orders.png (158873 bytes, SHA-256 443B25B444A6488C7A25462DFE90A022C98094080E286EA52CABB43F2496B72C)
+   - Screenshot 2: final-main-preview.png (159532 bytes, SHA-256 54EA0AF76910AD39AC571399968EC1A9D889E1AB896E1862A306C91BA8D6DDFA)
+
+4. Post-restart Database Integrity (Read-Only):
+   - Schema: 11 columns, PRAGMA integrity_check = ok
+   - Row count: 6, all express = 0
+   - Legacy 10-column fingerprint (ID 1-6): 881554a88fbf8a3faf0b986250109faa157319c00880d324cc2cae4a00be1287
+   - Migrated 11-column fingerprint (ID 1-6): cfbecff7f402ab7bbdbec2b0232ed61e2d59eccd623089ab03191f01c236841b
