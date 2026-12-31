@@ -1,3 +1,30 @@
+# Dependencies and build artifacts
 node_modules/
 dist/
+
+# SQLite databases and sidecar files
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Database backups
+*.bak
+backups/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Local AI agent configuration
+.agents/
+.gemini/
